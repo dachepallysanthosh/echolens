@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f0">
+  <meta name="description" content="EchoLens describes photos and reads each caption aloud. Images are processed on your device.">
+  <title>EchoLens — Image to speech</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4a4.3 4.3 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.8.8-.8 1.6m0 3h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to photo description</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>EchoLens</div>
+      <a class="help-link" href="#help"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>How it works</a>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <div class="intro">
+      <div class="intro-copy">
+        <p class="product-label">Image to speech</p>
+        <h1>Listen to a <em>photo.</em></h1>
+        <p class="intro-text">Add a photo and hear a description of what’s in it.</p>
+      </div>
+      <div class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Photos stay on your device</div>
+    </div>
+
+    <div class="workspace">
+      <section class="panel image-panel" aria-labelledby="photo-heading">
+        <div class="panel-header">
+          <h2 id="photo-heading"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg> Photo</h2>
+          <span class="filename" id="filename" hidden></span>
+        </div>
+        <div class="dropzone" id="dropzone" data-dragging="false">
+          <div class="viewfinder" id="viewfinder" aria-hidden="true"></div>
+          <img class="preview" id="preview" alt="Selected photo" hidden>
+          <div class="drop-content" id="drop-content">
+            <div class="photo-symbol" aria-hidden="true"><svg class="icon"><use href="#i-camera"/></svg></div>
+            <p class="drop-title">Drop or paste a photo</p>
+            <p class="drop-hint" id="file-hint">Choose one photo up to 30 MB.</p>
+          </div>
+        </div>
+        <div class="panel-footer photo-actions">
+          <label class="file-link">
+            <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+            <span id="choose-label">Choose a photo</span>
+            <input class="visually-hidden" type="file" id="image-file" accept="image/*" aria-labelledby="choose-label" aria-describedby="file-hint">
+          </label>
+          <label class="file-link camera-link" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+            <span id="camera-label">Take a photo</span>
+            <input class="visually-hidden" type="file" id="camera-file" accept="image/*" capture="environment" aria-labelledby="camera-label">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-heading" id="description" data-state="idle">
+        <div class="panel-header result-header">
+          <h2 id="result-heading"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg> Description</h2>
+          <span class="result-state" id="visual-state" aria-hidden="true"><span></span><span id="state-text">Waiting for photo</span></span>
+        </div>
+        <div class="result-main" id="transcript">
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="result-copy">
+            <p class="transcript" id="caption">Ready to describe.</p>
+            <p class="result-detail" id="result-detail">Your caption will appear here and be read aloud.</p>
+          </div>
+          <div id="announcement" class="visually-hidden" role="status" aria-atomic="true"></div>
+          <div class="progress-line" id="progress-line" hidden>
+            <progress id="progress" aria-label="Caption model download"></progress>
+            <span id="progress-text" aria-hidden="true"></span>
+          </div>
+          <div class="result-actions" id="result-actions" hidden>
+            <a href="#transcript" id="replay" hidden><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Read aloud</a>
+            <a href="#transcript" id="stop" hidden>Stop speech</a>
+            <a href="#transcript" id="retry" hidden>Try again</a>
+          </div>
+          <p class="speech-notice" id="speech-notice" role="status" hidden></p>
+        </div>
+        <div class="panel-footer speech-footer">
+          <label class="speech-option"><input type="checkbox" id="auto-speak" checked> Read captions aloud automatically</label>
+        </div>
+      </section>
+    </div>
+
+    <section class="samples" aria-labelledby="samples-heading">
+      <div class="sample-intro">
+        <h2 id="samples-heading">Try a sample</h2>
+        <p>Choose a photo to hear EchoLens in action.</p>
+      </div>
+      <div class="sample-list" id="sample-list"></div>
+    </section>
+
+    <details id="help" class="help">
+      <summary>Help with photos and speech <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+      <div class="help-body">
+        <p>Choose a photo using Tab and Enter or Space. You can also drop a file in the photo area or paste an image from your clipboard. A phone or tablet can use its camera.</p>
+        <p>The first caption needs internet access to download the model (about 250 MB). Later captions can reuse the downloaded files if your browser kept them.</p>
+        <p>Use the automatic speech checkbox to control when captions are read aloud. Press Escape to stop the current reading. If speech was blocked, select <strong>Read aloud</strong> once the caption appears.</p>
+        <p>AI can get a description wrong or miss small details. Use another source to confirm anything safety-critical.</p>
+      </div>
+    </details>
+    <noscript><p>Turn on JavaScript to describe photos and hear the captions.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>EchoLens · Image to speech</span>
+      <span>Sample photos from <a href="https://vizwiz.org/tasks-and-datasets/image-captioning/">VizWiz-Captions</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</span>
+    </div>
+  </footer>
+</body>
+</html>
