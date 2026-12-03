@@ -2,9 +2,23 @@
 
 EchoLens is a browser-based assistive app. It describes a photo in English and reads the description aloud using the device’s speech engine. You can choose a photo, drop or paste it, use the camera picker on a phone or tablet, or select a bundled sample. Captioning starts automatically after you add a photo.
 
+## Update locally
+
+From the repository root, pull the latest changes:
+
+```sh
+git pull --ff-only
+```
+
+If you are already inside the EchoLens project directory, update the repository from there:
+
+```sh
+git -C ../.. pull --ff-only
+```
+
 ## Run it locally
 
-From the project directory, run:
+From the EchoLens project directory, run:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
