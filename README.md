@@ -27,24 +27,41 @@ No server-side application, database, build step, API key, or uploaded-image ser
 
 ## Get or update the project
 
-Clone the repository, then enter the EchoLens directory:
+Clone the EchoLens repository using HTTPS:
 
 ```sh
-git clone <repository-url>
-cd keerpy/sites/echolens
+git clone https://github.com/dachepallysanthosh/echolens.git
+cd echolens
 ```
 
-To update an existing checkout, run this from the EchoLens directory:
+Or, if you have SSH access configured for GitHub:
 
 ```sh
-git -C ../.. pull --ff-only
+git clone git@github.com:dachepallysanthosh/echolens.git
+cd echolens
 ```
 
-You can also run the pull command from the repository root:
+Check that the repository is connected to GitHub:
 
 ```sh
-git pull --ff-only
+git remote -v
 ```
+
+The `origin` remote should show `https://github.com/dachepallysanthosh/echolens.git` or the matching SSH URL.
+
+Before pulling, confirm the current branch and working-tree state:
+
+```sh
+git status
+git branch --show-current
+```
+
+To download the latest changes from the `main` branch while preserving local commits and rejecting merge commits:
+
+```sh
+git pull --ff-only origin main
+```
+
 
 ## Run it locally
 
